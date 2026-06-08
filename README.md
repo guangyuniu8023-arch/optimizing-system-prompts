@@ -10,6 +10,20 @@ It was built **test-first** (see [How it was built](#how-it-was-built)) and deli
 
 ---
 
+## Requirements
+
+**The skill itself has zero dependencies and needs no API.** It is plain Markdown (`SKILL.md` + `references/`) that your coding agent reads — it installs no packages, requires **no API key**, makes **no network calls**, and runs no code. It only changes how your agent *reasons* when it edits a prompt.
+
+| To… | You need |
+|------|----------|
+| **Use** the skill | any coding agent that loads `SKILL.md` skills — Claude Code, or any agent the `skills` CLI supports (Codex, Cursor, Windsurf, Cline/Roo, Goose, Qwen Code, OpenHands, Continue, …) |
+| **Install** via `skills` CLI | `npx` (Node.js ≥ 18) |
+| **Install** via curl / clone | `git` + `bash` |
+
+> The skill *recommends* re-running your prompt's regression "against the real model" — but that refers to **your own** project's tests, not anything this skill provides or requires. There is nothing to configure.
+
+---
+
 ## Install
 
 ### ⚡ One-click — `skills` CLI (Claude Code, Codex, Cursor, …)
@@ -44,7 +58,35 @@ git clone https://github.com/guangyuniu8023-arch/optimizing-system-prompts.git \
   ~/.agents/skills/optimizing-system-prompts
 ```
 
-Restart the agent (or reload skills) afterward. The skill **auto-triggers** the moment you ask to edit, fix, or optimize a system prompt / routing rule — you don't invoke it manually.
+Restart the agent (or reload skills) after installing.
+
+---
+
+## Usage
+
+**You don't run a command and you don't call an API.** Once installed, the skill is guidance your agent **loads automatically** the moment your request involves editing, fixing, or optimizing a system prompt or routing rule. You just talk to your agent normally.
+
+**Example** — point your agent at your prompt and describe the bug:
+
+> "My orchestrator's system prompt is in `prompts/router.md`. After the bot generates an image, when the user asks to recolor it the prompt picks the `generate` tool instead of `edit`. Fix the routing."
+
+- **Without** this skill, an agent tends to bolt on a patch — a keyword list (`recolor|restyle|改色…`) or a "put this rule first" ordering hack.
+- **With** it installed, the agent instead names the per-turn **intent** driver (*modify-existing vs make-new*), writes mutually-exclusive conditions so no ordering trick is needed, calls out the patch smells, and reminds you to re-run your **full** prompt regression — not just the one case.
+
+**It auto-triggers on requests like:**
+- "this routing rule in my system prompt misfires / picks the wrong tool — fix it"
+- "optimize / clean up these prompt rules"
+- "the model ignores this instruction" / "a case slips through the rules"
+
+**Don't want to install it?** With the `skills` CLI you can pull the guidance into a one-off prompt without installing:
+
+```bash
+npx skills use guangyuniu8023-arch/optimizing-system-prompts
+```
+
+**If your agent doesn't auto-trigger**, just tell it: *"read the `optimizing-system-prompts` skill, then fix this prompt."*
+
+**Re-verify the skill (optional).** [`tests/`](tests/) is its own regression: give a fresh agent [`tests/s1-scenario.md`](tests/s1-scenario.md) with the skill OFF (it should *patch*) and ON (it should *generalize*). Details in [`tests/README.md`](tests/README.md). No API needed — the fixtures are self-contained.
 
 ---
 
