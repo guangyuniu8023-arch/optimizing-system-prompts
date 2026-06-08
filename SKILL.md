@@ -1,6 +1,6 @@
 ---
 name: optimizing-system-prompts
-description: Use when editing, fixing, or optimizing a system prompt that routes, classifies, or applies behavior rules — choosing a tool/branch, binding inputs or materials, or gating an action. Trigger especially the moment a rule misfires (wrong tool, wrong material bound, a case slips through the rules) and you are about to fix it, and even for a "small" rule reword. Keywords: system prompt, SP, prompt rule, routing prompt, orchestrator, 改 prompt, 编排, 路由, wrong tool, prompt not followed, keyword rule, first-match ordering, prompt regression.
+description: Use when editing, fixing, or optimizing a system prompt that routes, classifies, or applies behavior rules — choosing a tool or branch, binding inputs or materials, or gating an action. Trigger especially the moment a rule misfires (wrong tool, wrong material bound, a case slips through the rules) and you are about to fix it, and even for a small rule reword. Keywords — system prompt, SP, prompt rule, routing prompt, orchestrator, 改 prompt, 编排, 路由, wrong tool, prompt not followed, keyword rule, first-match ordering, prompt regression.
 ---
 
 # Optimizing System Prompts
